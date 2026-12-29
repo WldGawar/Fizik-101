@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FİZ 101 | Fizik Motoru ve Serbest Düşme Simülasyonu</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <!-- Page header and navigation -->
+  <header>
+    <h1>Klasik Mekanik ve Fizik Motorları</h1>
+    <p>FİZ 101 Ders Ödevi: Fizik Yasalarının Bilgisayar Ortamında Simülasyonu</p>
+    <p>
+      <b>Hazırlayan:</b>
+      <span class="isim">Mouhssine Khalki</span>
+    </p>
+    <nav aria-label="Sayfa menüsü">
+      <ul>
+        <li><a href="#simulasyon">Canlı Simülasyon</a></li>
+        <li><a href="#yasalar">Temel Yasalar</a></li>
+        <li><a href="#c-kodu">C Kodu Örneği</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Interactive falling object simulation -->
+    <section id="simulasyon">
+      <h2>1. Serbest Düşme Simülasyonu</h2>
+      <p>
+        Bilgisayarlar zamanı küçük adımlara (&Delta;t = 0,01 s) bölerek cismin
+        hızını ve konumunu her adımda günceller.
+      </p>
+
+      <article class="sim-duzen">
+
+        <!-- Control panel -->
+        <form id="sim-form">
+          <fieldset>
+            <legend>Simülasyon Ayarları</legend>
+
+            <div class="form-grubu">
+              <label for="yukseklik">Başlangıç Yüksekliği (m):</label>
+              <input type="number" id="yukseklik" value="50" min="1" required>
+            </div>
+
+            <div class="form-grubu">
+              <label for="kutle">Cismin kütlesi (kg):</label>
+              <input type="number" id="kutle" value="100" min="0.1" max="10000" step="0.1" required>
+            </div>
+
+            <div class="form-grubu">
+              <label for="esneklik">Esneklik Katsayısı (0 - 1):</label>
+              <input type="number" id="esneklik" value="0.7" min="0" max="1" step="0.01" required>
+              <small>0: Yapışır | 0.7: Lastik top | 1: Tam esnek</small>
+            </div>
+
+            <div class="form-grubu">
+              <label for="yercekimi">Ortam / Yer Çekimi (g):</label>
+              <select id="yercekimi">
+                <option value="9.8">Dünya (9,80 m/s²)</option>
+                <option value="1.62">Ay (1,62 m/s²)</option>
+                <option value="3.71">Mars (3,71 m/s²)</option>
+              </select>
+            </div>
+
+            <div class="butonlar">
+              <button type="submit">Düşüşü Başlat</button>
+              <button type="button" id="sifirla-btn">Sıfırla</button>
+            </div>
+          </fieldset>
+
+          <!-- Live calculation outputs -->
+          <aside class="veriler" aria-live="polite">
+            <h3>Anlık Değerler</h3>
+            <p>Geçen Süre (t): <output id="zaman">0.00</output> s</p>
+            <p>Anlık Hız (v): <output id="hiz">0.00</output> m/s</p>
+            <p>Kalan Yükseklik (y): <output id="kalan-y">50.00</output> m</p>
+            <p>Kinetik Enerji (K): <output id="enerji">0.00</output> J</p>
+            <p>Momentum (p): <output id="momentum">0.00</output> kg&middot;m/s</p>
+            <p id="sonuc-notu"></p>
+          </aside>
+
+        </form>
+
+        <!-- Visual falling stage -->
+        <figure class="sahne-kutu">
+          <div class="sahne">
+            <span id="top" role="img" aria-label="Serbest düşen cisim"></span>
+          </div>
+          <figcaption>Cisim yer çekimi etkisiyle aşağı doğru ivmelenerek düşer.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- Section 2: Physics laws from the paper -->
+    <section id="yasalar">
+      <h2>2. Kullanılan FİZ 101 Yasaları</h2>
+
+      <article class="kart">
+        <h3>Newton'un İkinci Yasası ve Kinematik</h3>
+        <p>Serbest düşen bir cisme yalnızca yer çekimi kuvveti etki eder (F = m &middot; g) ve cisim sabit g ivmesiyle hızlanır:</p>
+
+        <ul>
+          <li><strong>Hız Denklemi:</strong> v = v₀ + g &middot; t</li>
+          <li><strong>Konum Denklemi:</strong> y = y₀ - ½ &middot; g &middot; t²</li>
+          <li><strong>Sayısal Adım (Bilgisayar):</strong> v<sub>yeni</sub> = v<sub>eski</sub> + g &middot; &Delta;t</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Section 3: Matching C code from the paper -->
+    <section id="c-kodu">
+      <h2>3. Araştırma Raporundaki C Kodu</h2>
+      <p>Yukarıdaki görsel simülasyon, raporda yer alan aşağıdaki C döngüsünün birebir web uyarlamasıdır:</p>
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    double y = 50.0, v = 0.0;
+    double g = -9.8, dt = 0.01;
+    double t = 0.0;
+
+    while (y &gt; 0.0) {
+        v = v + g * dt;
+        y = y + v * dt;
+        t = t + dt;
+    }
+
+    printf("Yere dusme suresi: %.2f s\n", t);
+    return 0;
+}
+      </code></pre>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Bilecik Şeyh Edebali Üniversitesi – Bilgisayar Mühendisliği | FİZ 101 Ödevi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
